@@ -442,6 +442,8 @@ network_ports:
       - Ethernet4/1-4
       - Ethernet5/1-4
       - Ethernet6/1-4
+      - Ethernet25/1-4
+      - Ethernet27/1-4
     profile: c2m2-vxlan-single
     description: Splunk
     qos_profile: "PF_PM_CLASSIFY_TD2"
