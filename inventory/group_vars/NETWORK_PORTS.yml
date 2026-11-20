@@ -321,8 +321,6 @@ network_ports:
       - Ethernet1/3
       - Ethernet1/5
       - Ethernet1/7
-      - Ethernet2/1
-      - Ethernet2/5
     profile: codeword-data-svi-lacp
     description: "HPE EDS NIC 1"
     qos_profile: "PF_PM_CLASSIFY_TD4"
@@ -330,7 +328,9 @@ network_ports:
       - p01l01a
       - p01l01b
     switch_ports:
+      - Ethernet2/1
       - Ethernet2/3
+      - Ethernet2/5
       - Ethernet2/7
     profile: codeword-c2m2-svi-lacp
     description: "HPE EDS NIC 2"
@@ -344,7 +344,7 @@ network_ports:
       - Ethernet3/5
       - Ethernet3/7
     profile: pve-svi-lacp
-    description: PVE's
+    description: "HPE VN Nodes 5-7"
     qos_profile: "PF_PM_CLASSIFY_TD4"
   - switches:
       - p01l01a
