@@ -456,10 +456,16 @@ network_ports:
       - Ethernet4/1-4
       - Ethernet5/1-4
       - Ethernet6/1-4
+    profile: c2m2-vxlan-single
+    description: Splunk
+    qos_profile: "PF_PM_CLASSIFY_TD2"
+  - switches:
+      - p01l04
+    switch_ports:
       - Ethernet25/1-4
       - Ethernet27/1-4
     profile: c2m2-vxlan-single
-    description: Splunk
+    description: "Rack 5"
     qos_profile: "PF_PM_CLASSIFY_TD2"
   - switches:
       - p01l04
@@ -471,7 +477,7 @@ network_ports:
       - Ethernet23/1
       - Ethernet24/1
     profile: rack5-node-access-100g-4
-    description: Rack 5
+    description: "Rack 5"
     qos_profile: "PF_PM_CLASSIFY_TD2"
   - switches:
       - p01l04
