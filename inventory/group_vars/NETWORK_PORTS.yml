@@ -122,7 +122,7 @@ port_profiles:
     speed: "100g-4"
     enabled: true
     mode: access
-    mtu: 100
+    mtu: 9100
     vlans: 100
     spanning_tree_portfast: edge
     spanning_tree_bpdufilter: enabled
