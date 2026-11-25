@@ -128,11 +128,14 @@ tenants: # dynamic_key: network_services
             ip_address_virtual: "10.64.4.254/24"
             tags: [OVERLAY_POD1_RACK4]
             profile: ip_fabric_svi_profile
-          - id: 105
-            name: Data-Rack5
-            ip_address_virtual: "10.64.5.254/24"
-            tags: [OVERLAY_POD1_RACK5]
-            profile: ip_fabric_svi_profile
+              - node: p01l04
+                ip_address_virtual_secondaries:
+                  - 10.64.5.254/24
+          # - id: 105
+          #   name: Data-Rack5
+          #   ip_address_virtual: "10.64.5.254/24"
+          #   tags: [OVERLAY_POD1_RACK5]
+          #   profile: ip_fabric_svi_profile
           - id: 993
             name: edge_tep
             ip_address_virtual: "10.72.6.254/24"
