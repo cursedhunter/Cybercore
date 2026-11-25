@@ -123,7 +123,7 @@ port_profiles:
     enabled: true
     mode: access
     mtu: 9100
-    vlans: 100
+    vlans: 105
     spanning_tree_portfast: edge
     spanning_tree_bpdufilter: enabled
     spanning_tree_bpduguard: enabled
