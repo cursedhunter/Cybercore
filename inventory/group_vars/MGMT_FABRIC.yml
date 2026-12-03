@@ -39,7 +39,7 @@ custom_platform_settings:
     default_interface_mtu: 9214
     structured_config:
       sflow:
-        sample: 2048
+        sample: 1024
         polling_interval: 30
         destinations:
           - destination: 127.0.0.1
