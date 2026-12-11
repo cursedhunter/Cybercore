@@ -97,10 +97,10 @@ cv_settings:
       token_file: "{{ lookup('ansible.builtin.env', 'TELEMETRY_TOKEN_PATH', default='/tmp/token') }}"
 
 dns_settings:
-  domain: lab.graingerdock4.com
+  domain: edslab.net
   servers:
-    - ip_address: 8.8.8.8
-    - ip_address: 10.65.1.110
+    - ip_address: 10.65.1.151
+    - ip_address: 10.65.1.152
 
 custom_structured_configuration_prefix: [custom_structured_configuration_, bgp_overrides_]
 bgp_overrides_router_bgp:
@@ -115,9 +115,9 @@ custom_structured_configuration_interface_defaults:
 ntp_settings:
   server_vrf: use_mgmt_interface_vrf
   servers:
-    - name: 10.65.6.108
+    - name: 10.65.1.151
       iburst: true
-    - name: 10.65.6.120
+    - name: 10.65.1.152
       iburst: true
 
 evpn_ebgp_multihop: 8
