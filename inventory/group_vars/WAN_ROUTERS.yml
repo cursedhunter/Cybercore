@@ -1,319 +1,66 @@
 ---
-l3leaf: # dynamic_key: node_type
+wan_router: # dynamic_key: node_type
   defaults:
-    uplink_ethernet_structured_config:
-      service_profile: "PF_FABRIC_QUEUES_TD4"
     mgmt_ip: "{{ mgmt_ip }}"
-    bgp_as: "{{ asn_hsn_pod1_leafs }}" # 651101-651105
-    evpn_role: client
-    loopback_ipv4_pool: "{{ hsn_pod1_leaf_loopback_ipv4_pool }}" # 10.0.12.0/24
-    mlag_peer_ipv4_pool: "{{ hsn_pod1_leaf_mlag_peer_ipv4_pool }}" # 10.0.13.0/24
-    mlag_peer_l3_ipv4_pool: "{{ hsn_pod1_leaf_mlag_peer_l3_ipv4_pool }}" # 10.0.14.0/24
-    mlag_interfaces:
-      - Ethernet29/1
-      - Ethernet30/1
-    spanning_tree_mode: mstp
-    spanning_tree_priority: 16384
-    uplink_ipv4_pool: "{{ hsn_pod1_leaf_uplink_ipv4_pool }}" # 10.0.101.0/23
+    bgp_as: "{{ asn_wan }}" # 650000-650005
+    loopback_ipv4_pool: "{{ wan_router_loopback_ipv4_pool }}" 
+    uplink_ipv4_pool: "{{ wan_router_uplink_ipv4_pool }}"
     # uplink_switches:
     #  - p01s01
     #  - p01s02
-    virtual_router_mac_address: 00:1c:73:00:dc:01
-    vtep_loopback_ipv4_pool: "{{ hsn_pod1_leaf_vtep_loopback_ipv4_pool }}" # 10.0.102.0/24
   node_groups:
-    - filter:
-        tags:
-          - OVERLAY_POD1_RACK1
-          - OVERLAY_POD1_RACK2
-          - OVERLAY_C2M2_VXLAN
-          - OVERLAY_POD1_NSX
-          - OVERLAY_POD1_CEPH
-          - OUTBOUND
-      group: RACK1
-      evpn_role: server
-      platform: "7050DX4"
-      structured_config:
-        qos_profiles:
-          - name: PF_PM_CLASSIFY_TD4
-            service_policy:
-              type:
-                qos_input: "PM_CLASSIFY"
-            uc_tx_queues:
-              - id: 6
-                priority: "priority strict"
-                shape:
-                  rate: "5 percent"
-              - id: 5
-                bandwidth_percent: 95
-              - id: 0
-                bandwidth_percent: 5
-          - name: PF_FABRIC_QUEUES_TD4
-            trust: "dscp"
-            # uc_tx_queues:
-            #  - id: 6
-            #    priority: "priority strict"
-            #    shape:
-            #      rate: "5 percent"
-            #  - id: 5
-            #    bandwidth_percent: 95
-            #  - id: 0
-            #    bandwidth_percent: 5
+    - group: east
+      platform: "7280"
+      cv_pathfinder_region: East
+      cvp_pathfinder_site: Cybercore
+      l3_interfaces: # I think this has to be on the nodes
+        - name: Ethernet2
+          wan_carrier: ATT
+          wan_circuit_id: 667 # optional, for visualization
+          ip_address: dhcp
+          flow_tracking:
+            enabled: true
       nodes:
         - id: 1
-          name: p01l01a
-          # add default route to firewall redistribute in vrf..
-          uplink_switches:
-            - p01s01
-            - p01s01
-            - p01s02
+          name: cyber01c01 # cv-pathfinder-edge
+          l3_interfaces: # for flow tracking
+            - name: Ethernet1
+              peer: west1 # optional, used for description
+              peer_interface: Ethernet1/1 # optional, used for description
+              wan_carrier: LUCENT
+              wan_circuit_id: 666 # optional, used for visualization
+              ipv4_acl_in: TEST-IPV4-ACL-WITH-IP-FIELDS-IN
+              ipv4_acl_out: TEST-IPV4-ACL-WITH-IP-FIELDS-OUT
+              receive_bandwidth: 100000 # in MbPS, max for circuit, used for visualization and events
+              transmit_bandwidth: 100000 # in MbPS, max for circuit, used for visualization and events
+              ip_address: "10.1.2.3/31"
+              peer_ip: "10.1.2.4/31"
+              bgp:
+                peer_as: 650006
+                ipv4_prefix_list_in: ALLOW-DEFAULT # mandatory, defined in ipv4_pefix_list_catalog, end of file
+              flow_tracking:
+                enabled: true
+            - name: Ethernet3 # not a wan interface
+              ip_address: "10.4.3.0/31" # this goes to LAN, could it not be specified in an uplink or somewhere else?
+          # wan_rr: # should inherit from Fabric<?
+          # uplink_switches:
+          #   - p01s01
           uplink_switch_interfaces:
-            - Ethernet5/1
-            - Ethernet1/1
-            - Ethernet1/1
-          uplink_interfaces:
-            - Ethernet27/1
-            - Ethernet31/1
-            - Ethernet32/1
-          structured_config:
-            static_routes:
-              - vrf: IP_FABRIC
-                prefix: 0.0.0.0/0
-                next_hop: 10.70.1.39
-            router_bgp:
-              vrfs:
-                - name: IP_FABRIC
-                  redistribute:
-                    static:
-                      enabled: true
-            ethernet_interfaces:
-              - name: Ethernet1/1
-                error_correction_encoding:
-                  reed_solomon: true
-              - name: Ethernet1/3
-                error_correction_encoding:
-                  reed_solomon: true
-              - name: Ethernet1/5
-                error_correction_encoding:
-                  reed_solomon: true
-              - name: Ethernet1/7
-                error_correction_encoding:
-                  reed_solomon: true
-              - name: Ethernet2/1
-                error_correction_encoding:
-                  reed_solomon: true
-              - name: Ethernet2/3
-                error_correction_encoding:
-                  reed_solomon: true
-              - name: Ethernet2/5
-                error_correction_encoding:
-                  reed_solomon: true
-              - name: Ethernet2/7
-                error_correction_encoding:
-                  reed_solomon: true
-              - name: Ethernet3/1
-                error_correction_encoding:
-                  reed_solomon: true
-              - name: Ethernet3/3
-                error_correction_encoding:
-                  reed_solomon: true
-              - name: Ethernet3/5
-                error_correction_encoding:
-                  reed_solomon: true
-              - name: Ethernet3/7
-                error_correction_encoding:
-              - name: Ethernet4/1
-                error_correction_encoding:
-                  reed_solomon: true
-              - name: Ethernet4/3
-                error_correction_encoding:
-                  reed_solomon: true
-              - name: Ethernet4/5
-                error_correction_encoding:
-                  reed_solomon: true
-              - name: Ethernet4/7
-                error_correction_encoding:
-                  reed_solomon: true
-              - name: Ethernet5/1
-                error_correction_encoding:
-                  reed_solomon: true
-              - name: Ethernet5/3
-                error_correction_encoding:
-                  reed_solomon: true
-              - name: Ethernet5/5
-                error_correction_encoding:
-                  reed_solomon: true
-              - name: Ethernet5/7
-                error_correction_encoding:
-                  reed_solomon: true
-              - name: Ethernet27/1
-                speed: 100g-4
+            - Ethernet 1
+          # uplink_interfaces:
+          #   - Ethernet27/1
         - id: 2
-          name: p01l01b
-          uplink_switches:
-            - p01s01
-            - p01s02
-            - p01s02
-          uplink_switch_interfaces:
-            - Ethernet6/1
-            - Ethernet2/1
-            - Ethernet7/1
-          uplink_interfaces:
-            - Ethernet27/1
-            - Ethernet31/1
-            - Ethernet32/1
-          structured_config:
-            ethernet_interfaces:
-              - name: Ethernet1/1
-                error_correction_encoding:
-                  reed_solomon: true
-              - name: Ethernet1/3
-                error_correction_encoding:
-                  reed_solomon: true
-              - name: Ethernet1/5
-                error_correction_encoding:
-                  reed_solomon: true
-              - name: Ethernet1/7
-                error_correction_encoding:
-                  reed_solomon: true
-              - name: Ethernet2/1
-                error_correction_encoding:
-                  reed_solomon: true
-              - name: Ethernet2/3
-                error_correction_encoding:
-                  reed_solomon: true
-              - name: Ethernet2/5
-                error_correction_encoding:
-                  reed_solomon: true
-              - name: Ethernet2/7
-                error_correction_encoding:
-                  reed_solomon: true
-              - name: Ethernet3/1
-                error_correction_encoding:
-                  reed_solomon: true
-              - name: Ethernet3/3
-                error_correction_encoding:
-                  reed_solomon: true
-              - name: Ethernet3/5
-                error_correction_encoding:
-                  reed_solomon: true
-              - name: Ethernet3/7
-                error_correction_encoding:
-                  reed_solomon: true
-              - name: Ethernet4/1
-                error_correction_encoding:
-                  reed_solomon: true
-              - name: Ethernet4/3
-                error_correction_encoding:
-                  reed_solomon: true
-              - name: Ethernet4/5
-                error_correction_encoding:
-                  reed_solomon: true
-              - name: Ethernet4/7
-                error_correction_encoding:
-                  reed_solomon: true
-              - name: Ethernet5/1
-                error_correction_encoding:
-                  reed_solomon: true
-              - name: Ethernet5/3
-                error_correction_encoding:
-                  reed_solomon: true
-              - name: Ethernet5/5
-                error_correction_encoding:
-                  reed_solomon: true
-              - name: Ethernet5/7
-                error_correction_encoding:
-                  reed_solomon: true
-              - name: Ethernet27/1
-                speed: 100g-4
-    - filter:
-        tags:
-          - OVERLAY_POD1_RACK3
-          - OVERLAY_C2M2_VXLAN
-      group: RACK3
-      platform: "7060CX2"
-      uplink_ethernet_structured_config:
-        service_profile: "PF_FABRIC_QUEUES_TD2"
-      evpn_route_servers:
-        - p01l01a
-        - p01l01b
-      structured_config:
-        qos_profiles:
-          - name: PF_PM_CLASSIFY_TD2
-            service_policy:
-              type:
-                qos_input: "PM_CLASSIFY"
-            tx_queues:
-              - id: 6
-                bandwidth_guaranteed_percent: 5
-              - id: 5
-                bandwidth_guaranteed_percent: 95
-          - name: PF_FABRIC_QUEUES_TD2
-            trust: "dscp"
-            tx_queues:
-              - id: 6
-                bandwidth_guaranteed_percent: 5
-              - id: 5
-                bandwidth_guaranteed_percent: 95
-      nodes:
-        - id: 3
-          name: p01l03
-      uplink_switches:
-        - p01s01
-        - p01s01
-        - p01s02
-        - p01s02
-      uplink_switch_interfaces:
-        - Ethernet3/1
-        - Ethernet4/1
-        - Ethernet3/1
-        - Ethernet4/1
-      uplink_interfaces:
-        - Ethernet29/1
-        - Ethernet30/1
-        - Ethernet31/1
-        - Ethernet32/1
-      uplink_interface_speed: "forced 100gfull"
-    - filter:
-        tags:
-          - OVERLAY_POD1_RACK4
-          - OVERLAY_POD1_RACK5
-          - OVERLAY_C2M2_VXLAN
-          - OVERLAY_MGMT_VXLAN
-      group: RACK4
-      platform: "7060CX2"
-      uplink_ethernet_structured_config:
-        service_profile: "PF_FABRIC_QUEUES_TD2"
-      evpn_route_servers:
-        - p01l01a
-        - p01l01b
-      structured_config:
-        qos_profiles:
-          - name: PF_PM_CLASSIFY_TD2
-            service_policy:
-              type:
-                qos_input: "PM_CLASSIFY"
-            tx_queues:
-              - id: 6
-                bandwidth_guaranteed_percent: 5
-              - id: 5
-                bandwidth_guaranteed_percent: 95
-          - name: PF_FABRIC_QUEUES_TD2
-            trust: "dscp"
-            tx_queues:
-              - id: 6
-                bandwidth_guaranteed_percent: 5
-              - id: 5
-                bandwidth_guaranteed_percent: 95
-      nodes:
-        - id: 4
-          name: p01l04
-      uplink_switches:
-        - p01s02
-        - p01s02
-      uplink_switch_interfaces:
-        - Ethernet5/1
-        - Ethernet6/1
-      uplink_interfaces:
-        - Ethernet31/1
-        - Ethernet32/1
-      uplink_interface_speed: "forced 100gfull"
+          name: mg01c01
+          cv_pathfinder_region: East
+          cv_pathfinder_site: Meadowgate
+          # uplink_switches:
+          #   - p01s01
+          # uplink_switch_interfaces:
+          #  - Ethernet6/1
+          # uplink_interfaces:
+          #  - Ethernet27/1
+
+ipv4_prefix_list_catalog:
+  - name: ALLOW-DEFAULT
+    sequence_numbers:
+      - sequence: 10

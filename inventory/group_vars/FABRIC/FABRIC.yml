@@ -64,40 +64,6 @@ default_interfaces:
       - Ethernet29-30/1
     downlink_interfaces:
       - Ethernet1-27/1
-
-# WAN
-wan_mode: cv-pathfinder # default. Other option Legacy-autovpn
-wan_encapsulation: path-selection # default. Otherwise, vxlan
-wan_path_groups: # list of path-groups
-wan_carriers: # list of carriers, each assigned to a path group
-wan_ipsec_profiles: # shared key 
-cv_pathfinder_regions: # region/zone/site hierarchcy
-  - name: East
-    id: 1
-    description: AVD_Region_1
-    sites:
-      - name: Cybercore # Ids and names unique per region
-        id: 11
-        location: Ellicott City
-      - name: Meadowgate
-        id: 12
-        location: Hanover
-  - name: West
-    descrtiption: AVD_Region_2
-    sites:
-      - name: Maverick
-        id: 11
-        location: BurritoLand
-      - name: HighWest
-        id: 12
-        location: ParkCity
-applciation_classification: traffic class for the wan
-cv_pathfinder_internet_exit_policies:
-wan_route_servers: # I think these are the wan RR's
-  - hostname: cyber01c01
-  - hostname: mg01c01
-
-ipv4_acls: # list of acls asssigned to wan interfaces
   
 aaa_settings:
   local_users:

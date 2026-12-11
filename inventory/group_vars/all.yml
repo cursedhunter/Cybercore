@@ -2,6 +2,7 @@
 
 # ASNs
 
+asn_wan: 650000-650005
 asn_mgmt_plane1_spines: 65353.4609-5000
 asn_mgmt_plane1_super_spines: 65353.4353
 
@@ -14,6 +15,10 @@ asn_hsn_plane1_super_spines: 65301.4353
 asn_hsn_pod1_leafs: 651001-651005
 
 asn_mgmt_pod1_leafs: 651010-651015
+
+# WAN
+wan_router_loopback_ipv4_pool: 192.168.1.0/24
+wan_router_uplink_ipv4_pool: 192.168.2.0/24
 
 # Spines
 hsn_plane1_spine_uplink_ipv4_pool: 10.0.10.0/24
