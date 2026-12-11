@@ -8,6 +8,21 @@ all:
         mgmt_ip: "{{ mgmt_ip_pool[inventory_hostname] | mandatory(msg='Host does not have a mgmt_ip defined inside inventory/group_vars/FABRIC/mgmt_ip_pool.yml') }}"
         mgmt_gateway: "{{ mgmt_ip | ansible.utils.ipaddr('network/prefix') | ansible.utils.ipaddr('254') | ansible.utils.ipaddr('address') }}"
       children:
+        PATHFINDER:
+          children:
+            WAN_CONTROLLERS:
+              hosts:
+                cyber01c01: # near end
+                  is_deployed: false
+                mg01c01: # far end
+                  is_deployed: false
+            WAN_ROUTERS:
+              hosts:
+                cyber01wr01:
+                  is_deployed: false
+                cyber01wr02:
+                  is_deployed: false
+
         MGMT_FABRIC:
           children:
             MGMT_LEAFS:
