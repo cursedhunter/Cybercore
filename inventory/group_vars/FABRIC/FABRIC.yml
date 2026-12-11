@@ -65,6 +65,18 @@ default_interfaces:
     downlink_interfaces:
       - Ethernet1-27/1
 
+# WAN
+wan_mode: cv-pathfinder # default. Other option Legacy-autovpn
+wan_encapsulation: path-selection # default. Otherwise, vxlan
+wan_path_groups: # list of path-groups
+wan_carriers: # list of carriers, each assigned to a path group
+wan_ipsec_profiles: # shared key 
+cv_pathfinder_regions: # region/zone/site hierarchcy
+applciation_classification: traffic class for the wan
+cv_pathfinder_internet_exit_policies:
+wan_route_server: [p01l01a,p01l01b]
+ipv4_acls: # list of acls asssigned to wan interfaces
+
 aaa_settings:
   local_users:
     - name: admin
