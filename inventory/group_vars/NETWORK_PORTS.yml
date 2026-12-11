@@ -300,7 +300,7 @@ network_ports:
       - Ethernet4/7
     profile: codeword-data-svi-lacp
     description: "DELL EDS NIC 1"
-    # qos_profile: "PF_PM_CLASSIFY_TD4"
+    qos_profile: "PF_PM_CLASSIFY_TD4"
   - switches:
       - p01l01a
       - p01l01b
@@ -311,7 +311,7 @@ network_ports:
       - Ethernet5/7
     profile: codeword-c2m2-svi-lacp
     description: "DELL EDS NIC 2"
-    # qos_profile: "PF_PM_CLASSIFY_TD4"
+    qos_profile: "PF_PM_CLASSIFY_TD4"
   - switches:
       - p01l01a
       - p01l01b
@@ -322,7 +322,7 @@ network_ports:
       - Ethernet1/7
     profile: codeword-data-svi-lacp
     description: "HPE EDS NIC 1"
-    # qos_profile: "PF_PM_CLASSIFY_TD4"
+    qos_profile: "PF_PM_CLASSIFY_TD4"
   - switches:
       - p01l01a
       - p01l01b
@@ -333,7 +333,7 @@ network_ports:
       - Ethernet2/7
     profile: codeword-c2m2-svi-lacp
     description: "HPE EDS NIC 2"
-    # qos_profile: "PF_PM_CLASSIFY_TD4"
+    qos_profile: "PF_PM_CLASSIFY_TD4"
   - switches:
       - p01l01a
       - p01l01b
@@ -344,7 +344,7 @@ network_ports:
       - Ethernet3/7
     profile: pve-svi-lacp
     description: "HPE VN Nodes 5-7"
-    # qos_profile: "PF_PM_CLASSIFY_TD4"
+    qos_profile: "PF_PM_CLASSIFY_TD4"
   - switches:
       - p01l01a
     switch_ports:
@@ -369,7 +369,7 @@ network_ports:
       - Ethernet8/7
     profile: esxi-node-trunk
     description: "esxi"
-    # qos_profile: "PF_PM_CLASSIFY_TD4"
+    qos_profile: "PF_PM_CLASSIFY_TD4"
   - switches:
       - p01l01a
     switch_ports:
@@ -383,7 +383,7 @@ network_ports:
       - Ethernet24/1
     profile: proxmox-node-trunk-100g
     description: "proxmox"
-    # qos_profile: "PF_PM_CLASSIFY_TD4"
+    qos_profile: "PF_PM_CLASSIFY_TD4"
   - switches:
       - p01l01b
     switch_ports:
@@ -397,7 +397,7 @@ network_ports:
       - Ethernet24/1
     profile: proxmox-node-trunk-100g
     description: "proxmox"
-    # qos_profile: "PF_PM_CLASSIFY_TD4"
+    qos_profile: "PF_PM_CLASSIFY_TD4"
   - switches:
       - mp01l01
     switch_ports:
@@ -435,7 +435,7 @@ network_ports:
       - Ethernet4/1
     profile: zfs-access
     description: "ZFS 100G"
-    # qos_profile: "PF_PM_CLASSIFY_TD2"
+    qos_profile: "PF_PM_CLASSIFY_TD2"
   - switches:
       - p01l03
     switch_ports:
@@ -445,7 +445,7 @@ network_ports:
       - Ethernet8/1-4
     profile: zfs-access
     description: "ZFS 10G"
-    # qos_profile: "PF_PM_CLASSIFY_TD2"
+    qos_profile: "PF_PM_CLASSIFY_TD2"
   - switches:
       - p01l04
     switch_ports:
@@ -457,7 +457,7 @@ network_ports:
       - Ethernet6/1-4
     profile: c2m2-vxlan-single
     description: Splunk
-    # qos_profile: "PF_PM_CLASSIFY_TD2"
+    qos_profile: "PF_PM_CLASSIFY_TD2"
   - switches:
       - p01l04
     switch_ports:
@@ -465,7 +465,7 @@ network_ports:
       - Ethernet27/1-4
     profile: c2m2-vxlan-single
     description: "Rack 5"
-    # qos_profile: "PF_PM_CLASSIFY_TD2"
+    qos_profile: "PF_PM_CLASSIFY_TD2"
   - switches:
       - p01l04
     switch_ports:
@@ -477,7 +477,7 @@ network_ports:
       - Ethernet24/1
     profile: rack5-node-access-100g-4
     description: "Rack 5"
-    # qos_profile: "PF_PM_CLASSIFY_TD2"
+    qos_profile: "PF_PM_CLASSIFY_TD2"
   - switches:
       - p01l04
     switch_ports:
