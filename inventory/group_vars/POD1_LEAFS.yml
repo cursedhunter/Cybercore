@@ -49,15 +49,15 @@ l3leaf: # dynamic_key: node_type
                 bandwidth_percent: 5
           - name: PF_FABRIC_QUEUES_TD4
             trust: "dscp"
-            uc_tx_queues:
-              - id: 6
-                priority: "priority strict"
-                shape:
-                  rate: "5 percent"
-              - id: 5
-                bandwidth_percent: 95
-              - id: 0
-                bandwidth_percent: 5
+            # uc_tx_queues:
+            #  - id: 6
+            #    priority: "priority strict"
+            #    shape:
+            #      rate: "5 percent"
+            #  - id: 5
+            #    bandwidth_percent: 95
+            #  - id: 0
+            #    bandwidth_percent: 5
       nodes:
         - id: 1
           name: p01l01a
